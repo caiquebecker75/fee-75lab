@@ -1,48 +1,66 @@
-# Fee 75 LAB · Pacotes P, M e G
+# Fee 75 LAB · FEE de atendimento
 
-Apresentação comercial genérica para vender o fee da 75 LAB em reuniões, no visual das Credenciais (75lab.com.br).
-Palco fixo 1600×900, 16 telas, navegação por setas, clique, swipe e sumário (tecla M).
+Generic sales deck for selling the 75 LAB fee in meetings, in the look of the Credenciais deck (75lab.com.br).
+The packages, rules and conditions follow the official FEE proposal model (the one made for Allmana), without naming the client.
+Fixed 1600×900 stage, 14 slides. Navigation by arrow keys, click, swipe, and an index on the M key.
 
-- No ar: https://projetos.75lab.com.br/fee-75lab/
-- PDF: https://projetos.75lab.com.br/fee-75lab/Fee-75LAB.pdf (capa com link + uma página por tela; a tela 14 vira 4 páginas, uma por etapa do Ariuno)
+- Live: https://projetos.75lab.com.br/fee-75lab/
+- PDF: https://projetos.75lab.com.br/fee-75lab/Fee-75LAB.pdf
+  - Cover with the link, then one page per slide.
+  - Slide 11 becomes 4 pages, one per Ariuno stage.
 
-## Planos: lógica de escada (começa grátis, a hora cai a cada degrau)
+## Packages: the bigger the hours allowance, the cheaper the hour
 
-Proposta inicial, ajustar antes de mandar para cliente.
+| | ZERO | PP | P | M | G | GG | Enterprise |
+|---|---|---|---|---|---|---|---|
+| Monthly | R$ 0 | R$ 9.900 | R$ 16.000 | R$ 25.000 | R$ 48.000 | R$ 67.000 | R$ 300.000 |
+| Hours allowance | none | 15 h | 25 h | 40 h | 80 h | 120 h | 600 h |
+| Effective hour | R$ 700 | R$ 660 | R$ 640 | R$ 625 | R$ 600 | R$ 558,33 | R$ 500 |
+| Discount | base | 5,7% | 8,6% | 10,7% | 14,3% | 20,2% | 28,6% |
 
-| | Livre (grátis) | P · Pulso | M · Motor (mais escolhido) | G · Escala |
-|---|---|---|---|---|
-| Mensal | R$ 0 | R$ 12.900 | R$ 24.900 | R$ 39.900 |
-| Preço da hora | R$ 220 | R$ 161 | R$ 138 | R$ 125 |
-| Horas/mês | sob demanda (job mínimo 4 h) | 80 h | 180 h | 320 h |
-| Jobs em paralelo | 1 por vez | até 2 | até 5 | sem teto fixo |
-| Peça simples | 5 dias úteis | 3 dias úteis | 2 dias úteis | 1 dia útil |
-| Rodadas de ajuste | 2 por peça | 2 por peça | 3 por peça | livres, dentro das horas |
-| Urgência 24 h | não | não | 2/mês | 4/mês |
-| Saldo de horas | — | não acumula | 20% por 1 mês | 30% por 2 meses |
-| Hora excedente | — | R$ 185 | R$ 160 | R$ 140 |
-| Contrato mínimo | nenhum (50% no aceite, 50% na entrega) | 6 meses | 12 meses | 12 meses |
+- Extra hours cost R$ 700/h in any package. These are squad hours, not hours per professional.
+- Production bonus: R$ 15 mil for every R$ 300 mil of production billed through 75 LAB.
+  - Proportional, with no cap.
+  - Paid in services, deducted from the FEE.
+  - Calculated monthly and credited the following month.
+  - Cannot be converted into cash.
 
-Pontos de virada (plano de cima fica mais barato, contando a hora excedente): Livre → P em 59 h/mês,
-P → M em 145 h/mês, M → G em 274 h/mês. Do Livre para o G a hora cai 43%.
+## Rules (slide 12)
 
-Regras para todos (tela 13): briefing pelo Ariuno, relatório de horas até o 5º dia útil, excedente só com aceite,
-no Livre orçamento antes de cada job, produção à parte com custo aberto, urgência fora do plano a 1,5×,
-upgrade no mês seguinte, downgrade a cada 90 dias, arquivo aberto é do cliente, reajuste IPCA e saída com 30 dias.
-Nos planos pagos, primeiro mês com imersão do Método 75.
+- The time estimate is approved before work starts.
+- The invoice comes with a statement of hours.
+- The hours allowance does not carry over to the next month.
+- Hours above the allowance cost R$ 700.
+- An overage that repeats leads to suggesting the next package up.
+- Moving up takes effect the next month, with no penalty.
+- Moving down needs 30 days' notice.
+- 12 months with no lock-in.
+- Rights are transferred after payment. Confidentiality applies.
+- IPCA adjustment on automatic renewal.
 
-Os valores aparecem em: `fonte/telas.html` (telas 02, 05 a 11 e 16) e `fonte/deck.js` (calculadora, constante `PLANOS`).
-A calculadora mostra o custo do mês em cada plano e destaca o mais barato.
-A calculadora (tela 12) usa 3 h por peça, 20 h por projeto 3D com executivo, 12 h por apresentação, 40 h por campanha com KV,
-120 h por feira, mais 10% de gestão.
+## Where the numbers live
 
-## Números usados
+- `fonte/telas.html`: slides 02, 05 to 09 and 12.
+- `fonte/deck.js`: the `PACOTES` constant, used by the calculator on slide 08, and the bonus simulator on slide 09.
+- The calculator uses these effort ranges from the document:
+  - Simple piece 1 h, intermediate piece 3 h.
+  - KV 6 h, simple 3D 9 h.
+  - Structural engineering 20 h, special project 32 h.
+- It shows what the month would cost in each package and highlights the cheapest one.
 
-- Operação 75 LAB: Credenciais (Ariuno, 28/10/2025 a 27/10/2026).
-- Caso Alltak (tela 13): deck alltak-fee-2027 (Ariuno, 01/12/2025 a 05/11/2026). Só operação, sem valores do contrato.
+## Numbers used
 
-## Como mexer
+- 75 LAB operation: Credenciais (Ariuno, 28/10/2025 to 27/10/2026).
+- Alltak case (slide 13): operation figures only, no contract values.
+- Contacts on slide 14: Daniel Coimbra (WhatsApp/QR) and Caique Becker, at the São Bernardo do Campo address.
 
-- `fonte/telas.html` conteúdo · `fonte/fee.css` estilo das telas novas · `fonte/base.css`, `quem-somos.css`, `credenciais.css` identidade · `fonte/deck.js` navegação e interações.
-- `python3 fonte/build.py` monta `index.html`, `assets/deck.css|js` e `versao.txt`.
-- PDF: servir uma cópia da pasta em http://localhost:4797/ e rodar `node fonte/gerar-pdf.mjs http://localhost:4797/ Fee-75LAB.pdf` (capa gerada por `fonte/pdf-capa.py`).
+## How to edit
+
+- Content: `fonte/telas.html`.
+- Styles: `fonte/fee.css` for the new slides; `fonte/base.css`, `quem-somos.css` and `credenciais.css` for the brand identity.
+- Behavior: `fonte/deck.js` for navigation and interactions.
+- Build: `python3 fonte/build.py` produces `index.html`, `assets/deck.css`, `assets/deck.js` and `versao.txt`.
+- PDF:
+  1. Serve a copy of the folder at http://localhost:4797/.
+  2. Run `node fonte/gerar-pdf.mjs http://localhost:4797/ Fee-75LAB.pdf`.
+  3. The cover is generated by `fonte/pdf-capa.py`.

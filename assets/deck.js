@@ -165,18 +165,23 @@
     roteiro('s-mes',{itens:()=>bs,texto:k=>bs[k].textContent,extra:2500});
   })();
 
-  /* (03) qual é o seu plano: a demanda vira horas, e as horas viram o custo do mês em cada plano */
+  /* (02) qual é o seu pacote: a demanda vira horas, e as horas viram o custo do mês em cada pacote */
+  const num=new Intl.NumberFormat('pt-BR');
+  const brl=v=>'R$ '+num.format(Math.round(v));
   (function(){
-    const ins=$$('.s-qual input[type=range]'),num=new Intl.NumberFormat('pt-BR');
-    const brl=v=>'R$ '+num.format(Math.round(v));
-    // mensal, horas incluídas, hora excedente (no Livre, toda hora é cobrada a R$ 220)
-    const PLANOS=[
-      {l:'L',nome:'Livre',mensal:0,horas:0,exc:220},
-      {l:'P',nome:'Pulso',mensal:12900,horas:80,exc:185},
-      {l:'M',nome:'Motor',mensal:24900,horas:180,exc:160},
-      {l:'G',nome:'Escala',mensal:39900,horas:320,exc:140}
+    const ins=$$('.s-qual input[type=range]');
+    const EXTRA=700;
+    // investimento mensal e franquia de horas; acima da franquia, toda hora é R$ 700
+    const PACOTES=[
+      {nome:'ZERO',mensal:0,horas:0},
+      {nome:'PP',mensal:9900,horas:15},
+      {nome:'P',mensal:16000,horas:25},
+      {nome:'M',mensal:25000,horas:40},
+      {nome:'G',mensal:48000,horas:80},
+      {nome:'GG',mensal:67000,horas:120},
+      {nome:'Enterprise',mensal:300000,horas:600}
     ];
-    const custo=(p,h)=>p.mensal+Math.max(0,h-p.horas)*p.exc;
+    const custo=(p,h)=>p.mensal+Math.max(0,h-p.horas)*EXTRA;
     const linhas=$$('#qPlanos>div'),bloco=$('.s-qual .pac-q');
     let ultimo='';
     function calc(){
@@ -186,35 +191,54 @@
         $('#qv'+k).textContent=v;
         inp.style.setProperty('--p',(v-inp.min)/(inp.max-inp.min)*100+'%');
       });
-      h=Math.round(h*1.1);
+      h=Math.round(h);
       $('#qHoras').textContent=num.format(h)+' h';
-      const cs=PLANOS.map(p=>custo(p,h)),max=Math.max(...cs,1);
-      // o mais barato; no empate, o plano de cima (mais horas e prioridade pelo mesmo preço)
+      const cs=PACOTES.map(p=>custo(p,h));
+      // a barra tem como teto o custo no ZERO (tudo a hora cheia); pacote mais caro que isso fica com a barra cheia
+      const teto=Math.max(cs[0],1);
+      // o mais barato; no empate, o pacote de cima (mais franquia pelo mesmo preço)
       let k=0;cs.forEach((c,i)=>{if(c<=cs[k])k=i;});
       linhas.forEach((d,i)=>{
         d.classList.toggle('on',i===k);
-        d.querySelector('.bar i').style.setProperty('--w',(cs[i]/max*100)+'%');
+        d.querySelector('.bar i').style.setProperty('--w',Math.min(100,cs[i]/teto*100)+'%');
         d.querySelector('em').textContent=brl(cs[i]);
         d.querySelector('small').textContent=h?brl(cs[i]/h)+'/h':'—';
       });
-      const p=PLANOS[k];
-      $('#qLetra').textContent=p.l;
+      const p=PACOTES[k];
       $('#qNome').textContent=p.nome+' · '+brl(cs[k])+' no mês';
       let txt;
       if(h===0)txt='Mova as barras para estimar a demanda do mês.';
-      else if(p.l==='L')txt='Sem mensalidade: cada job é orçado em horas. Acima de 59 h no mês, o P passa a sair mais barato.';
+      else if(k===0)txt='Pouca demanda: no ZERO não há valor fixo, paga-se só a hora usada, a R$ 700.';
       else{
-        const ant=cs[k-1],econ=ant-cs[k];
-        txt='Economia de '+brl(econ)+' por mês contra o '+PLANOS[k-1].nome+(p.horas>h?', com folga de '+num.format(p.horas-h)+' h para urgências.':'.');
-        if(p.l==='G'&&h>320)txt='Acima de 320 h por mês, o G vira fee sob medida, com squad e horas desenhados para a operação.';
+        const econ=cs[0]-cs[k],folga=p.horas-h;
+        txt='Economia de '+brl(econ)+' por mês contra a hora avulsa'+(folga>0?', com folga de '+num.format(folga)+' h na franquia.':'.');
       }
       $('#qTxt').textContent=txt;
-      if(p.l!==ultimo){ultimo=p.l;bloco.classList.toggle('troca',false);void bloco.offsetWidth;bloco.classList.add('troca');}
+      if(p.nome!==ultimo){ultimo=p.nome;bloco.classList.toggle('troca',false);void bloco.offsetWidth;bloco.classList.add('troca');}
     }
     ins.forEach(inp=>{
       inp.addEventListener('input',calc);
       ['click','pointerdown','touchstart'].forEach(ev=>inp.addEventListener(ev,e=>e.stopPropagation(),{passive:true}));
     });
+    calc();
+  })();
+
+  /* (03) bonificação: R$ 15 mil a cada R$ 300 mil em produção, proporcional e sem teto */
+  (function(){
+    const r=$('#bRange'),bs=$$('.s-bon .esc-b button');
+    let fee=25000,nome='M';
+    function calc(){
+      const prod=+r.value,bonus=prod/300000*15000,meses=bonus/fee;
+      r.style.setProperty('--p',prod/r.max*100+'%');
+      $('#bProd').textContent=brl(prod);
+      $('#bBonus').textContent=brl(bonus);
+      const m=Math.round(meses*10)/10;
+      $('#bMeses').textContent=(m===1?'1 mês':num.format(m)+' meses');
+      $('#bDe').textContent='do FEE no pacote '+nome+' ('+brl(fee)+'/mês)';
+    }
+    bs.forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();bs.forEach(x=>x.classList.toggle('on',x===b));fee=+b.dataset.v;nome=b.textContent;calc();}));
+    r.addEventListener('input',calc);
+    ['click','pointerdown','touchstart'].forEach(ev=>r.addEventListener(ev,e=>e.stopPropagation(),{passive:true}));
     calc();
   })();
 

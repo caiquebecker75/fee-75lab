@@ -27,10 +27,10 @@ html = f'''<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta id="versaoDeck" content="{V}">
-<title>75 LAB · Fee: Livre, P, M e G</title>
-<meta name="description" content="Fee 75 LAB: um time de estratégia, criação, 3D e engenharia de PDV reservado para a sua marca todo mês, em quatro planos: começa grátis e a hora fica mais barata a cada degrau.">
-<meta property="og:title" content="75 LAB · Fee: Livre, P, M e G">
-<meta property="og:description" content="Trade que não para. Começa grátis, e quanto mais a marca usa, menos paga por hora.">
+<title>75 LAB · FEE de atendimento</title>
+<meta name="description" content="Fee 75 LAB: um time de estratégia, criação, 3D e engenharia de PDV reservado para a sua marca todo mês, em sete pacotes, do ZERO ao Enterprise: quanto maior a franquia, menor o preço da hora.">
+<meta property="og:title" content="75 LAB · FEE de atendimento">
+<meta property="og:description" content="Trade que não para. Sete pacotes de horas de squad, 12 meses sem fidelidade.">
 <meta property="og:image" content="https://projetos.75lab.com.br/fee-75lab/assets/og.jpg">
 <link rel="icon" href="assets/75lab-lime.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -55,12 +55,12 @@ fetch('versao.txt?t='+Date.now(),{{cache:'no-store'}}).then(r=>r.ok?r.text():'')
     <div class="dir"><span class="cap" id="capTxt"></span><a id="btnPdf" href="{PDF}" download="{NOME_PDF}" data-cursor="Baixar" aria-label="Baixar a apresentação em PDF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M6 10l6 6 6-6M4 20h16"/></svg>Baixar PDF</a><button id="btnSumario" data-sumario data-cursor="Abrir"><span><i></i><i></i><i></i></span>Sumário</button></div>
   </header>
   <footer id="rodape">
-    <span class="assin">75 LAB · Fee Livre, P, M e G · Quanto mais usa, menos paga</span>
+    <span class="assin">75 LAB · FEE de atendimento · Quanto maior a franquia, menor a hora</span>
     <div class="nav"><button id="ant" aria-label="Tela anterior" data-cursor="Voltar">←</button><span id="cont">01 / {total:02d}</span><button id="prox" aria-label="Próxima tela" data-cursor="Seguir">→</button></div>
   </footer>
   <div id="prog"><i></i></div>
   <div id="wipe"><img src="assets/75lab-black.png" alt=""></div>
-  <nav id="sumario" aria-label="Sumário"><button class="botao mini fechar" data-cursor="Fechar">Fechar ✕</button><h2>Sumário · <span>Fee 75 LAB</span></h2><ol id="sumLista"></ol></nav>
+  <nav id="sumario" aria-label="Sumário"><button class="botao mini fechar" data-cursor="Fechar">Fechar ✕</button><h2>Sumário · <span>FEE 75 LAB</span></h2><ol id="sumLista"></ol></nav>
   <div class="grao"></div>
 </div></div>
 
