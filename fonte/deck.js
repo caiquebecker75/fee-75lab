@@ -165,15 +165,19 @@
     roteiro('s-mes',{itens:()=>bs,texto:k=>bs[k].textContent,extra:2500});
   })();
 
-  /* (03) qual é o seu tamanho: a demanda vira horas e as horas indicam o pacote */
+  /* (03) qual é o seu plano: a demanda vira horas, e as horas viram o custo do mês em cada plano */
   (function(){
-    const ins=$$('.s-qual input[type=range]'),fmt=new Intl.NumberFormat('pt-BR');
-    const PAC=[
-      {l:'P',max:80,nome:'Pulso · R$ 12.900/mês'},
-      {l:'M',max:180,nome:'Motor · R$ 24.900/mês'},
-      {l:'G',max:320,nome:'Escala · R$ 42.900/mês'}
+    const ins=$$('.s-qual input[type=range]'),num=new Intl.NumberFormat('pt-BR');
+    const brl=v=>'R$ '+num.format(Math.round(v));
+    // mensal, horas incluídas, hora excedente (no Livre, toda hora é cobrada a R$ 220)
+    const PLANOS=[
+      {l:'L',nome:'Livre',mensal:0,horas:0,exc:220},
+      {l:'P',nome:'Pulso',mensal:12900,horas:80,exc:185},
+      {l:'M',nome:'Motor',mensal:24900,horas:180,exc:160},
+      {l:'G',nome:'Escala',mensal:39900,horas:320,exc:140}
     ];
-    const faixas=$$('.s-qual .faixas i'),bloco=$('.s-qual .pac-q');
+    const custo=(p,h)=>p.mensal+Math.max(0,h-p.horas)*p.exc;
+    const linhas=$$('#qPlanos>div'),bloco=$('.s-qual .pac-q');
     let ultimo='';
     function calc(){
       let h=0;
@@ -183,19 +187,28 @@
         inp.style.setProperty('--p',(v-inp.min)/(inp.max-inp.min)*100+'%');
       });
       h=Math.round(h*1.1);
-      $('#qHoras').textContent=fmt.format(h)+' h';
-      $('#qPont').style.left=Math.min(100,h/320*100)+'%';
-      const i=PAC.findIndex(p=>h<=p.max),p=PAC[i<0?2:i];
-      faixas.forEach(f=>f.classList.toggle('on',f.textContent===p.l));
+      $('#qHoras').textContent=num.format(h)+' h';
+      const cs=PLANOS.map(p=>custo(p,h)),max=Math.max(...cs,1);
+      // o mais barato; no empate, o plano de cima (mais horas e prioridade pelo mesmo preço)
+      let k=0;cs.forEach((c,i)=>{if(c<=cs[k])k=i;});
+      linhas.forEach((d,i)=>{
+        d.classList.toggle('on',i===k);
+        d.querySelector('.bar i').style.setProperty('--w',(cs[i]/max*100)+'%');
+        d.querySelector('em').textContent=brl(cs[i]);
+        d.querySelector('small').textContent=h?brl(cs[i]/h)+'/h':'—';
+      });
+      const p=PLANOS[k];
       $('#qLetra').textContent=p.l;
-      let txt,sub='Pacote indicado';
-      if(h===0){txt='Mova as barras para estimar a demanda do mês.';}
-      else if(i<0){sub='G sob medida';txt='A demanda passa de 320 h por mês: o G vira fee sob medida, com squad e horas desenhados para a operação.';}
+      $('#qNome').textContent=p.nome+' · '+brl(cs[k])+' no mês';
+      let txt;
+      if(h===0)txt='Mova as barras para estimar a demanda do mês.';
+      else if(p.l==='L')txt='Sem mensalidade: cada job é orçado em horas. Acima de 59 h no mês, o P passa a sair mais barato.';
       else{
-        const folga=p.max-h;
-        txt=folga<p.max*.12?'Cabe no limite: vale olhar o pacote de cima para ter folga para urgências.':'Folga de '+fmt.format(folga)+' h por mês para urgências e para a próxima campanha.';
+        const ant=cs[k-1],econ=ant-cs[k];
+        txt='Economia de '+brl(econ)+' por mês contra o '+PLANOS[k-1].nome+(p.horas>h?', com folga de '+num.format(p.horas-h)+' h para urgências.':'.');
+        if(p.l==='G'&&h>320)txt='Acima de 320 h por mês, o G vira fee sob medida, com squad e horas desenhados para a operação.';
       }
-      $('#qSub').textContent=sub;$('#qNome').textContent=p.nome;$('#qTxt').textContent=txt;
+      $('#qTxt').textContent=txt;
       if(p.l!==ultimo){ultimo=p.l;bloco.classList.toggle('troca',false);void bloco.offsetWidth;bloco.classList.add('troca');}
     }
     ins.forEach(inp=>{

@@ -27,10 +27,10 @@ html = f'''<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta id="versaoDeck" content="{V}">
-<title>75 LAB · Fee P, M e G</title>
-<meta name="description" content="Fee 75 LAB: um time de estratégia, criação, 3D e engenharia de PDV reservado para a sua marca todo mês, em três pacotes com regras claras.">
-<meta property="og:title" content="75 LAB · Fee P, M e G">
-<meta property="og:description" content="Trade que não para. Três tamanhos de fee, cada um com as suas regras.">
+<title>75 LAB · Fee: Livre, P, M e G</title>
+<meta name="description" content="Fee 75 LAB: um time de estratégia, criação, 3D e engenharia de PDV reservado para a sua marca todo mês, em quatro planos: começa grátis e a hora fica mais barata a cada degrau.">
+<meta property="og:title" content="75 LAB · Fee: Livre, P, M e G">
+<meta property="og:description" content="Trade que não para. Começa grátis, e quanto mais a marca usa, menos paga por hora.">
 <meta property="og:image" content="https://projetos.75lab.com.br/fee-75lab/assets/og.jpg">
 <link rel="icon" href="assets/75lab-lime.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -55,7 +55,7 @@ fetch('versao.txt?t='+Date.now(),{{cache:'no-store'}}).then(r=>r.ok?r.text():'')
     <div class="dir"><span class="cap" id="capTxt"></span><a id="btnPdf" href="{PDF}" download="{NOME_PDF}" data-cursor="Baixar" aria-label="Baixar a apresentação em PDF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M6 10l6 6 6-6M4 20h16"/></svg>Baixar PDF</a><button id="btnSumario" data-sumario data-cursor="Abrir"><span><i></i><i></i><i></i></span>Sumário</button></div>
   </header>
   <footer id="rodape">
-    <span class="assin">75 LAB · Fee P, M e G · Trade que não para</span>
+    <span class="assin">75 LAB · Fee Livre, P, M e G · Quanto mais usa, menos paga</span>
     <div class="nav"><button id="ant" aria-label="Tela anterior" data-cursor="Voltar">←</button><span id="cont">01 / {total:02d}</span><button id="prox" aria-label="Próxima tela" data-cursor="Seguir">→</button></div>
   </footer>
   <div id="prog"><i></i></div>
