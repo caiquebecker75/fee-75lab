@@ -2,12 +2,12 @@
 
 Generic sales deck for selling the 75 LAB fee in meetings, in the look of the Credenciais deck (75lab.com.br).
 The packages, rules and conditions follow the official FEE proposal model (the one made for Allmana), without naming the client.
-Fixed 1600×900 stage, 14 slides. Navigation by arrow keys, click, swipe, and an index on the M key.
+Fixed 1600×900 stage, 13 slides. Navigation by arrow keys, click, swipe, and an index on the M key.
 
 - Live: https://projetos.75lab.com.br/fee-75lab/
 - PDF: https://projetos.75lab.com.br/fee-75lab/Fee-75LAB.pdf
   - Cover with the link, then one page per slide.
-  - Slide 11 becomes 4 pages, one per Ariuno stage.
+  - Slide 10 becomes 4 pages, one per Ariuno stage.
 
 ## Packages: the bigger the hours allowance, the cheaper the hour
 
@@ -25,7 +25,7 @@ Fixed 1600×900 stage, 14 slides. Navigation by arrow keys, click, swipe, and an
   - Calculated monthly and credited the following month.
   - Cannot be converted into cash.
 
-## Rules (slide 12)
+## Rules (slide 11)
 
 - The time estimate is approved before work starts.
 - The invoice comes with a statement of hours.
@@ -40,8 +40,8 @@ Fixed 1600×900 stage, 14 slides. Navigation by arrow keys, click, swipe, and an
 
 ## Where the numbers live
 
-- `fonte/telas.html`: slides 02, 05 to 09 and 12.
-- `fonte/deck.js`: the `PACOTES` constant, used by the calculator on slide 08, and the bonus simulator on slide 09.
+- `fonte/telas.html`: slides 04 to 08 and 11.
+- `fonte/deck.js`: the `PACOTES` constant, used by the calculator on slide 07, and the bonus simulator on slide 08.
 - The calculator uses these effort ranges from the document:
   - Simple piece 1 h, intermediate piece 3 h.
   - KV 6 h, simple 3D 9 h.
@@ -51,8 +51,8 @@ Fixed 1600×900 stage, 14 slides. Navigation by arrow keys, click, swipe, and an
 ## Numbers used
 
 - 75 LAB operation: Credenciais (Ariuno, 28/10/2025 to 27/10/2026).
-- Alltak case (slide 13): operation figures only, no contract values.
-- Contacts on slide 14: Daniel Coimbra (WhatsApp/QR) and Caique Becker, at the São Bernardo do Campo address.
+- Alltak case (slide 12): operation figures only, no contract values.
+- Contacts on slide 13: Daniel Coimbra (WhatsApp/QR) and Caique Becker, at the São Bernardo do Campo address.
 
 ## How to edit
 
