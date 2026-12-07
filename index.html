@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta id="versaoDeck" content="20261207103017">
+<meta id="versaoDeck" content="20261207103558">
 <title>75 LAB · FEE de atendimento</title>
 <meta name="description" content="Fee 75 LAB: um time de estratégia, criação, 3D e engenharia de PDV reservado para a sua marca todo mês, em sete pacotes, do ZERO ao Enterprise: quanto maior a franquia, menor o preço da hora.">
 <meta property="og:title" content="75 LAB · FEE de atendimento">
@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/deck.css?v=20261207103017">
+<link rel="stylesheet" href="assets/deck.css?v=20261207103558">
 <script>
 // o GitHub Pages guarda o HTML por 10 min: se já existe versão nova, recarrega com ela
 fetch('versao.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(v&&v!==document.getElementById('versaoDeck').content&&!location.search.includes('v='+v)){const u=new URL(location.href);u.searchParams.set('v',v);location.replace(u);}}).catch(()=>{});
@@ -141,21 +141,31 @@ fetch('versao.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').t
 <section id="escada" class="tela s-deg" data-tema="escuro" data-titulo="Quanto maior a franquia, menor a hora" data-cap="(02) Os pacotes">
   <span class="eyebrow anima"><b>(02)</b> O princípio da grade</span>
   <h2 class="anima d1">Quanto maior a franquia, <span class="t-lime">menor o preço da hora.</span></h2>
-  <div class="degraus7 anima d2" data-seq>
-    <div class="dg zero" style="--d:0"><span class="pct">base</span><div class="col-d"></div><b>ZERO</b><span class="h">R$ 700/h</span><span class="f">sem franquia</span></div>
-    <div class="dg" style="--d:5.7"><span class="pct">−5,7%</span><div class="col-d"></div><b>PP</b><span class="h">R$ 660/h</span><span class="f">15 h/mês</span></div>
-    <div class="dg" style="--d:8.6"><span class="pct">−8,6%</span><div class="col-d"></div><b>P</b><span class="h">R$ 640/h</span><span class="f">25 h/mês</span></div>
-    <div class="dg" style="--d:10.7"><span class="pct">−10,7%</span><div class="col-d"></div><b>M</b><span class="h">R$ 625/h</span><span class="f">40 h/mês</span></div>
-    <div class="dg" style="--d:14.3"><span class="pct">−14,3%</span><div class="col-d"></div><b>G</b><span class="h">R$ 600/h</span><span class="f">80 h/mês</span></div>
-    <div class="dg" style="--d:20.2"><span class="pct">−20,2%</span><div class="col-d"></div><b>GG</b><span class="h">R$ 558/h</span><span class="f">120 h/mês</span></div>
-    <div class="dg ent" style="--d:28.6"><span class="pct">−28,6%</span><div class="col-d"></div><b>Enterprise</b><span class="h">R$ 500/h</span><span class="f">600 h/mês</span></div>
+  <div class="escada-w anima d2">
+    <div class="grade-d" aria-hidden="true"><i style="--g:10"><span>−10%</span></i><i style="--g:20"><span>−20%</span></i></div>
+    <i class="foco" aria-hidden="true"></i>
+    <div class="degraus7" data-seq>
+      <button class="dg zero" style="--d:0" data-cursor="Ver"><span class="pct">base</span><span class="col-d"></span><span class="rot"><b>ZERO</b><span class="h">R$ 700/h</span><span class="f">sem franquia</span></span></button>
+      <button class="dg" style="--d:5.7" data-cursor="Ver"><span class="pct">−<span data-conta="5.7" data-casas="1">5,7</span>%</span><span class="col-d"></span><span class="rot"><b>PP</b><span class="h">R$ 660/h</span><span class="f">15 h/mês</span></span></button>
+      <button class="dg" style="--d:8.6" data-cursor="Ver"><span class="pct">−<span data-conta="8.6" data-casas="1">8,6</span>%</span><span class="col-d"></span><span class="rot"><b>P</b><span class="h">R$ 640/h</span><span class="f">25 h/mês</span></span></button>
+      <button class="dg on" style="--d:10.7" data-cursor="Ver"><span class="pct">−<span data-conta="10.7" data-casas="1">10,7</span>%</span><span class="col-d"></span><span class="rot"><b>M</b><span class="h">R$ 625/h</span><span class="f">40 h/mês</span></span></button>
+      <button class="dg" style="--d:14.3" data-cursor="Ver"><span class="pct">−<span data-conta="14.3" data-casas="1">14,3</span>%</span><span class="col-d"></span><span class="rot"><b>G</b><span class="h">R$ 600/h</span><span class="f">80 h/mês</span></span></button>
+      <button class="dg" style="--d:20.2" data-cursor="Ver"><span class="pct">−<span data-conta="20.2" data-casas="1">20,2</span>%</span><span class="col-d"></span><span class="rot"><b>GG</b><span class="h">R$ 558/h</span><span class="f">120 h/mês</span></span></button>
+      <button class="dg ent" style="--d:28.6" data-cursor="Ver"><span class="pct">−<span data-conta="28.6" data-casas="1">28,6</span>%</span><span class="col-d"></span><span class="rot"><b>Enterprise</b><span class="h">R$ 500/h</span><span class="f">600 h/mês</span></span></button>
+    </div>
   </div>
-  <div class="lado-esd anima dir d3">
-    <span class="eyebrow">Hora avulsa · o teto da tabela</span>
-    <b class="num">R$ 700</b>
-    <p>Todo pacote é um desconto sobre ela. A hora extra, em qualquer pacote, também é R$ 700: por isso o degrau seguinte sempre sai mais barato que o excedente que se repete.</p>
+  <div class="card-deg anima dir d3" aria-live="polite">
+    <div class="cd-in">
+      <span class="cd-passo" id="dgPasso">Degrau 4 de 7</span>
+      <div class="cd-topo"><b id="dgNome">M</b><span id="dgDesc">−10,7%</span></div>
+      <div class="cd-hora"><b id="dgHora">R$ 625</b><span>/ hora</span></div>
+      <div class="cd-lin"><span>Franquia</span><b id="dgFranq">40 h/mês</b></div>
+      <div class="cd-lin"><span>Investimento</span><b id="dgInv">R$ 25.000/mês</b></div>
+      <div class="cd-eco"><span id="dgEcoT">Economia contra a hora avulsa</span><b id="dgEco">R$ 3.000/mês</b><em id="dgAno">R$ 36.000 em 12 meses</em></div>
+    </div>
+    <p class="cd-pe">Hora avulsa e hora extra: <b>R$ 700</b>, em qualquer pacote.</p>
   </div>
-  <p class="fecho anima d4">A barra mostra o desconto sobre a hora avulsa. No ZERO não há franquia nem valor fixo: paga-se só a hora usada, ao preço cheio.</p>
+  <p class="fecho anima d4">Clique em um degrau. A barra é o desconto sobre a hora avulsa; no ZERO não há franquia nem valor fixo, paga-se só a hora usada, ao preço cheio.</p>
 </section>
 
 <!-- ===================================================== 06 os sete pacotes -->
@@ -163,15 +173,15 @@ fetch('versao.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').t
   <span class="eyebrow anima"><b>(02)</b> Os pacotes</span>
   <h2 class="anima d1">Sete formatos, do sob demanda <span class="onda t-teal">à estrutura dedicada.</span></h2>
   <div class="cartas7" data-seq>
-    <article class="c7 zero anima"><span class="nome">ZERO</span><span class="hr">sem franquia</span><b class="inv">R$ 0</b><span class="ef">R$ 700/h</span><i class="dsc">base</i><p>Contrato guarda-chuva, 100% sob demanda. Paga-se só a hora usada, ao preço cheio.</p></article>
-    <article class="c7 anima"><span class="nome">PP</span><span class="hr">15 h/mês</span><b class="inv">R$ 9.900</b><span class="ef">R$ 660/h</span><i class="dsc">−5,7%</i><p>Porta de entrada. Manutenção do material existente e ajustes pontuais do calendário.</p></article>
-    <article class="c7 anima"><span class="nome">P</span><span class="hr">25 h/mês</span><b class="inv">R$ 16.000</b><span class="ef">R$ 640/h</span><i class="dsc">−8,6%</i><p>Presença constante. Uma frente pequena por mês, com espaço para uma peça nova a cada ciclo.</p></article>
-    <article class="c7 anima"><span class="nome">M</span><span class="hr">40 h/mês</span><b class="inv">R$ 25.000</b><span class="ef">R$ 625/h</span><i class="dsc">−10,7%</i><p>Uma semana de squad por mês. Um enxoval de lançamento ou um projeto de PDV por ciclo.</p></article>
-    <article class="c7 anima"><span class="nome">G</span><span class="hr">80 h/mês</span><b class="inv">R$ 48.000</b><span class="ef">R$ 600/h</span><i class="dsc">−14,3%</i><p>Duas semanas de squad por mês. Lançamento e rotina no mesmo calendário.</p></article>
-    <article class="c7 anima"><span class="nome">GG</span><span class="hr">120 h/mês</span><b class="inv">R$ 67.000</b><span class="ef">R$ 558/h</span><i class="dsc">−20,2%</i><p>Operação contínua. Mais de uma campanha ao mesmo tempo, com engenharia e produção em paralelo.</p></article>
-    <article class="c7 ent anima"><span class="nome">Enterprise</span><span class="hr">600 h/mês</span><b class="inv">R$ 300.000</b><span class="ef">R$ 500/h</span><i class="dsc">−28,6%</i><p>Estrutura dedicada, para calendário nacional e várias marcas ou categorias no mesmo atendimento.</p></article>
+    <article class="c7 zero"><span class="nome">ZERO</span><span class="hr">sem franquia</span><b class="inv">R$ 0</b><span class="ef">R$ 700/h</span><i class="dsc">base</i><p>Contrato guarda-chuva, 100% sob demanda. Paga-se só a hora usada, ao preço cheio.</p></article>
+    <article class="c7"><span class="nome">PP</span><span class="hr">15 h/mês</span><b class="inv">R$ <span data-conta="9900">9.900</span></b><span class="ef">R$ <span class="cai" data-ate="660">660</span>/h</span><i class="dsc">−5,7%</i><p>Porta de entrada. Manutenção do material existente e ajustes pontuais do calendário.</p></article>
+    <article class="c7"><span class="nome">P</span><span class="hr">25 h/mês</span><b class="inv">R$ <span data-conta="16000">16.000</span></b><span class="ef">R$ <span class="cai" data-ate="640">640</span>/h</span><i class="dsc">−8,6%</i><p>Presença constante. Uma frente pequena por mês, com espaço para uma peça nova a cada ciclo.</p></article>
+    <article class="c7"><span class="nome">M</span><span class="hr">40 h/mês</span><b class="inv">R$ <span data-conta="25000">25.000</span></b><span class="ef">R$ <span class="cai" data-ate="625">625</span>/h</span><i class="dsc">−10,7%</i><p>Uma semana de squad por mês. Um enxoval de lançamento ou um projeto de PDV por ciclo.</p></article>
+    <article class="c7"><span class="nome">G</span><span class="hr">80 h/mês</span><b class="inv">R$ <span data-conta="48000">48.000</span></b><span class="ef">R$ <span class="cai" data-ate="600">600</span>/h</span><i class="dsc">−14,3%</i><p>Duas semanas de squad por mês. Lançamento e rotina no mesmo calendário.</p></article>
+    <article class="c7"><span class="nome">GG</span><span class="hr">120 h/mês</span><b class="inv">R$ <span data-conta="67000">67.000</span></b><span class="ef">R$ <span class="cai" data-ate="558">558</span>/h</span><i class="dsc">−20,2%</i><p>Operação contínua. Mais de uma campanha ao mesmo tempo, com engenharia e produção em paralelo.</p></article>
+    <article class="c7 ent"><span class="nome">Enterprise</span><span class="hr">600 h/mês</span><b class="inv">R$ <span data-conta="300000">300.000</span></b><span class="ef">R$ <span class="cai" data-ate="500">500</span>/h</span><i class="dsc">−28,6%</i><p>Estrutura dedicada, para calendário nacional e várias marcas ou categorias no mesmo atendimento.</p></article>
   </div>
-  <div class="extra7 anima d4"><span>Hora extra, em qualquer pacote</span><b>R$ 700 / hora</b></div>
+  <div class="extra7"><span>Hora extra, em qualquer pacote</span><b>R$ 700 / hora</b></div>
   <p class="fonte">Valores mensais, por 12 meses. Hora de squad, não de profissional. A franquia é mensal e não é cumulativa: horas não usadas no mês não passam para o seguinte. Hora efetiva do GG: R$ 558,33.</p>
 </section>
 
@@ -378,6 +388,6 @@ fetch('versao.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').t
 <div id="cursor"></div><div id="anel"><span id="anelTxt"></span></div>
 <div id="gire"><img src="assets/75lab-lime.png" alt="75 LAB"><div class="tel"></div><h3>Gire o celular</h3><p>A apresentação foi desenhada na horizontal. Deitado, o celular mostra a tela inteira.</p><button class="botao mini" id="verAssim">Ver assim mesmo</button><a class="botao mini" href="Fee-75LAB.pdf" download="Fee 75 LAB.pdf">Baixar PDF</a></div>
 
-<script src="assets/deck.js?v=20261207103017"></script>
+<script src="assets/deck.js?v=20261207103558"></script>
 </body>
 </html>

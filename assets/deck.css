@@ -1270,24 +1270,6 @@ body.tem-mouse.clicou #anel{transform:scale(.8)}
 .s-esc4 .fora-f{min-height:488px}
 
 /* escada do desconto */
-.s-deg .eyebrow{position:absolute;left:72px;top:118px}
-.s-deg h2{position:absolute;left:72px;top:146px;font-size:66px;width:1400px}
-.s-deg .degraus7{position:absolute;left:72px;top:262px;width:1050px;height:480px;display:grid;grid-template-columns:repeat(7,1fr);gap:12px;align-items:end}
-.s-deg .dg{display:flex;flex-direction:column;justify-content:flex-end;height:100%}
-.s-deg .pct{font-family:var(--titulo);font-weight:900;font-size:30px;color:var(--lime);margin-bottom:8px;line-height:1}
-.s-deg .col-d{height:calc(16px + 300px * var(--d) / 28.6);background:var(--teal)}
-.s-deg .zero .col-d{background:transparent;border:2px dashed var(--paper);opacity:.6}
-.s-deg .zero .pct{color:var(--paper);opacity:.7}
-.s-deg .ent .col-d{background:var(--lime)}
-.s-deg .dg>b{display:block;margin-top:12px;font-family:var(--titulo);font-weight:900;font-size:28px;text-transform:uppercase;line-height:1}
-.s-deg .ent>b{font-size:22px;padding-top:4px}
-.s-deg .dg .h{font-family:var(--mono);font-size:12.5px;font-weight:700;margin-top:6px;color:var(--lime)}
-.s-deg .dg .f{font-family:var(--mono);font-size:11px;margin-top:3px;opacity:.65}
-.s-deg .lado-esd{position:absolute;left:1176px;top:270px;width:352px;background:var(--paper);color:var(--ink);padding:26px 26px 28px;box-shadow:10px 10px 0 var(--lime)}
-.s-deg .lado-esd .eyebrow{position:static;display:block;color:var(--teal)}
-.s-deg .lado-esd .num{display:block;font-size:104px;line-height:.9;margin:10px 0 16px}
-.s-deg .lado-esd p{font-size:15.5px;line-height:1.5}
-.s-deg .fecho{bottom:86px}
 
 /* os sete pacotes */
 .s-pac7 .eyebrow{position:absolute;left:72px;top:118px}
@@ -1396,3 +1378,80 @@ body.tem-mouse.clicou #anel{transform:scale(.8)}
 
 /* fim com dois contatos de quatro linhas */
 .s-fim .contatos div span:nth-child(2){max-width:300px}
+
+/* (04) escada interativa: barras sobem, o foco anda de degrau em degrau e o cartão mostra o pacote */
+.s-deg .eyebrow{position:absolute;left:72px;top:118px}
+.s-deg h2{position:absolute;left:72px;top:146px;font-size:66px;width:1400px}
+.s-deg .escada-w{position:absolute;left:72px;top:262px;width:1050px;height:486px}
+.s-deg .grade-d{position:absolute;inset:0;pointer-events:none}
+.s-deg .grade-d i{position:absolute;left:0;right:0;bottom:calc(84px + 16px + 300px * var(--g) / 28.6);border-top:1px dashed var(--linha-e)}
+.s-deg .grade-d span{position:absolute;left:0;bottom:5px;font-family:var(--mono);font-size:11px;opacity:.45}
+.s-deg .grade-d::after{content:'';position:absolute;left:0;right:0;bottom:84px;border-top:2px solid var(--linha-e)}
+.s-deg .foco{position:absolute;top:0;bottom:-12px;left:0;width:0;background:linear-gradient(to top,rgba(192,238,78,.13),rgba(192,238,78,0) 90%);border-bottom:3px solid var(--lime);transition:left .55s cubic-bezier(.7,0,.3,1),width .55s cubic-bezier(.7,0,.3,1);pointer-events:none}
+.s-deg .degraus7{position:absolute;inset:0;display:grid;grid-template-columns:repeat(7,1fr);gap:12px;align-items:end}
+.s-deg .dg{position:relative;display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:left;padding:0;color:var(--paper);z-index:1}
+.s-deg .pct{align-self:flex-start;font-family:var(--titulo);font-weight:900;font-size:30px;color:var(--lime);line-height:1;margin:0 0 8px -6px;padding:3px 6px 2px;transition:background .3s,color .3s}
+.s-deg .col-d{display:block;height:calc(16px + 300px * var(--d) / 28.6);background:var(--teal);box-shadow:inset 0 3px 0 rgba(242,241,233,.28);transform-origin:bottom;transform:scaleY(0);transition:transform .9s cubic-bezier(.2,.75,.2,1) calc(.45s + var(--i) * .09s),background-color .3s ease,box-shadow .3s ease,filter .2s}
+.s-deg.ativa .col-d{transform:none}
+.pdf .s-deg .col-d{transition:none;transform:none}
+.s-deg .dg:hover .col-d{filter:brightness(1.18)}
+.s-deg .zero .col-d{background:transparent;border:2px dashed var(--paper);box-shadow:none;opacity:.6}
+.s-deg .zero .pct{color:var(--paper);opacity:.7}
+.s-deg .rot{display:flex;flex-direction:column;height:84px;padding-top:12px}
+.s-deg .rot b{font-family:var(--titulo);font-weight:900;font-size:28px;text-transform:uppercase;line-height:1;transition:color .3s}
+.s-deg .ent .rot b{font-size:22px;padding-top:4px}
+.s-deg .rot .h{font-family:var(--mono);font-size:12.5px;font-weight:700;margin-top:6px;color:var(--lime)}
+.s-deg .rot .f{font-family:var(--mono);font-size:11px;margin-top:3px;opacity:.65}
+.s-deg .dg.on .col-d{background:var(--lime);box-shadow:0 0 46px rgba(192,238,78,.38)}
+.s-deg .dg.on .pct{background:var(--lime);color:var(--ink);opacity:1}
+.s-deg .dg.on .rot b{color:var(--lime)}
+.s-deg .zero.on .col-d{background:rgba(192,238,78,.16);border-color:var(--lime);opacity:1}
+.s-deg .card-deg{position:absolute;left:1176px;top:262px;width:352px;height:486px;background:var(--paper);color:var(--ink);box-shadow:10px 10px 0 var(--lime);display:flex;flex-direction:column}
+.s-deg .cd-in{padding:24px 26px 0;flex:1}
+.s-deg .card-deg.troca .cd-in>*{animation:cdEntra .5s cubic-bezier(.2,.7,.2,1) backwards}
+.s-deg .card-deg.troca .cd-in>:nth-child(2){animation-delay:.04s}
+.s-deg .card-deg.troca .cd-in>:nth-child(3){animation-delay:.08s}
+.s-deg .card-deg.troca .cd-in>:nth-child(4){animation-delay:.12s}
+.s-deg .card-deg.troca .cd-in>:nth-child(5){animation-delay:.16s}
+.s-deg .card-deg.troca .cd-in>:nth-child(6){animation-delay:.2s}
+@keyframes cdEntra{from{opacity:0;transform:translateY(14px)}}
+.s-deg .cd-passo{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
+.s-deg .cd-topo{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px;height:58px}
+.s-deg .cd-topo b{font-family:var(--titulo);font-weight:900;font-size:64px;line-height:.9;text-transform:uppercase}
+.s-deg .cd-topo b.longo{font-size:44px}
+.s-deg .cd-topo span{font-family:var(--mono);font-weight:700;font-size:14px;background:var(--ink);color:var(--lime);padding:5px 9px;white-space:nowrap}
+.s-deg .cd-hora{display:flex;align-items:baseline;gap:8px;margin:14px 0 12px;padding-top:12px;border-top:3px solid var(--ink)}
+.s-deg .cd-hora b{font-family:var(--titulo);font-weight:900;font-size:72px;line-height:.9;font-variant-numeric:tabular-nums}
+.s-deg .cd-hora span{font-family:var(--mono);font-size:13px;font-weight:700}
+.s-deg .cd-lin{display:flex;justify-content:space-between;font-family:var(--mono);font-size:12.5px;padding:7px 0;border-bottom:1px solid var(--linha-c)}
+.s-deg .cd-lin span{text-transform:uppercase;letter-spacing:.1em;opacity:.6}
+.s-deg .cd-lin b{font-weight:700}
+.s-deg .cd-eco{margin-top:16px;background:var(--ink);color:var(--paper);padding:14px 16px}
+.s-deg .cd-eco span{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.7}
+.s-deg .cd-eco b{display:block;font-family:var(--titulo);font-weight:900;font-size:38px;color:var(--lime);line-height:1;margin-top:6px}
+.s-deg .cd-eco em{display:block;font-style:normal;font-family:var(--mono);font-size:12px;margin-top:4px;opacity:.8}
+.s-deg .cd-pe{padding:12px 26px 16px;font-size:13.5px;line-height:1.4;border-top:1px solid var(--linha-c)}
+.s-deg .fecho{bottom:86px}
+
+/* (05) os sete pacotes: as cartas entram uma a uma, o preço conta, a hora cai e o selo de desconto salta */
+.s-pac7 .cartas7{perspective:1400px}
+.tela.ativa.s-pac7 .c7{animation:carta7 .85s cubic-bezier(.2,.8,.25,1.08) backwards;animation-delay:calc(.3s + var(--i) * .11s)}
+@keyframes carta7{from{opacity:0;transform:translateY(80px) rotateX(-38deg)}55%{opacity:1}}
+.s-pac7 .c7{position:relative;overflow:hidden}
+.s-pac7 .inv{position:relative;border-top:0}
+.s-pac7 .inv::before{content:'';position:absolute;left:0;right:0;top:0;height:3px;background:var(--ink);transform-origin:left}
+.s-pac7 .ent .inv::before{background:var(--lime)}
+.tela.ativa.s-pac7 .inv::before{animation:linha7 .7s cubic-bezier(.7,0,.3,1) backwards;animation-delay:calc(.75s + var(--i) * .11s)}
+@keyframes linha7{from{transform:scaleX(0)}}
+.tela.ativa.s-pac7 .dsc{animation:selo7 .5s cubic-bezier(.3,1.7,.5,1) backwards;animation-delay:calc(1.25s + var(--i) * .11s)}
+@keyframes selo7{from{transform:scale(0) rotate(-12deg)}}
+.s-pac7 .ef{font-variant-numeric:tabular-nums}
+.s-pac7 .ent::after{content:'';position:absolute;top:0;bottom:0;left:-70%;width:45%;background:linear-gradient(100deg,transparent,rgba(192,238,78,.2),transparent);pointer-events:none}
+.tela.ativa.s-pac7 .ent::after{animation:brilho7 3.6s ease-in-out 2.2s infinite}
+@keyframes brilho7{0%{left:-70%}45%,100%{left:130%}}
+.s-pac7 .extra7{clip-path:inset(0 100% 0 0);transition:clip-path .9s cubic-bezier(.7,0,.3,1) 1.5s}
+.tela.ativa.s-pac7 .extra7{clip-path:inset(0 0 0 0)}
+.tela.ativa.s-pac7 .extra7 b{animation:pulso7 .6s ease 2.4s 2}
+@keyframes pulso7{50%{transform:scale(1.08)}}
+.s-pac7 .extra7 b{transform-origin:right center}
+.pdf .s-pac7 .extra7{transition:none}

@@ -242,6 +242,67 @@
     calc();
   })();
 
+  /* (02) a escada: cada degrau mostra o pacote, o preço da hora e a economia contra a hora avulsa */
+  (function(){
+    const bs=$$('.s-deg .dg'),foco=$('.s-deg .foco'),card=$('.s-deg .card-deg');
+    if(!bs.length)return;
+    const D=[
+      {n:'ZERO',h:700,d:'base',f:'sem franquia',inv:0,hr:0},
+      {n:'PP',h:660,d:'−5,7%',f:'15 h/mês',inv:9900,hr:15},
+      {n:'P',h:640,d:'−8,6%',f:'25 h/mês',inv:16000,hr:25},
+      {n:'M',h:625,d:'−10,7%',f:'40 h/mês',inv:25000,hr:40},
+      {n:'G',h:600,d:'−14,3%',f:'80 h/mês',inv:48000,hr:80},
+      {n:'GG',h:67000/120,d:'−20,2%',f:'120 h/mês',inv:67000,hr:120},
+      {n:'Enterprise',h:500,d:'−28,6%',f:'600 h/mês',inv:300000,hr:600}
+    ];
+    let horaAt=D[3].h,ecoAt=D[3].hr*(700-D[3].h);
+    function rola(el,de,ate,fmt){
+      if(reduz||de===ate){el.textContent=fmt(ate);return;}
+      const t0=performance.now(),dur=650;
+      (function p(now){const k=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-k,3);el.textContent=fmt(de+(ate-de)*e);if(k<1)requestAnimationFrame(p);})(t0);
+    }
+    function poe(k){
+      const b=bs[k],p=D[k];
+      bs.forEach(x=>x.classList.toggle('on',x===b));
+      foco.style.left=(b.offsetLeft-6)+'px';foco.style.width=(b.offsetWidth+12)+'px';
+      $('#dgPasso').textContent='Degrau '+(k+1)+' de '+D.length;
+      const nm=$('#dgNome');nm.textContent=p.n;nm.classList.toggle('longo',p.n.length>4);
+      $('#dgDesc').textContent=p.d;
+      rola($('#dgHora'),horaAt,p.h,brl);horaAt=p.h;
+      $('#dgFranq').textContent=p.f;
+      $('#dgInv').textContent=p.inv?brl(p.inv)+'/mês':'sem valor fixo';
+      if(!p.hr){
+        $('#dgEcoT').textContent='Sem franquia, sem valor fixo';
+        $('#dgEco').textContent='R$ 700/h';
+        $('#dgAno').textContent='paga-se só a hora usada';
+        ecoAt=0;
+      }else{
+        const eco=p.hr*(700-p.h);
+        $('#dgEcoT').textContent='Economia contra a hora avulsa';
+        rola($('#dgEco'),ecoAt,eco,v=>brl(v)+'/mês');ecoAt=eco;
+        $('#dgAno').textContent=brl(eco*12)+' em 12 meses';
+      }
+      card.classList.remove('troca');void card.offsetWidth;card.classList.add('troca');
+    }
+    bs.forEach((b,k)=>b.addEventListener('click',e=>{e.stopPropagation();poe(k);}));
+    aoEntrar['s-deg']=()=>{const k=bs.findIndex(b=>b.classList.contains('on'));poe(k<0?3:k);};
+    roteiro('s-deg',{itens:()=>bs,texto:()=>'',extra:500});
+  })();
+
+  /* (02) os sete pacotes: a hora de cada carta cai da avulsa (R$ 700) até o preço do pacote */
+  (function(){
+    const cs=$$('.s-pac7 .cai');
+    aoEntrar['s-pac7']=()=>cs.forEach((el,i)=>{
+      const ate=+el.dataset.ate;
+      if(reduz){el.textContent=num.format(ate);return;}
+      el.textContent='700';
+      setTimeout(()=>{
+        const t0=performance.now(),dur=1100;
+        (function p(now){const k=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-k,3);el.textContent=num.format(Math.round(700+(ate-700)*e));if(k<1)requestAnimationFrame(p);})(t0);
+      },900+i*110);
+    });
+  })();
+
   /* temporizador: os botões abrem sozinhos, um de cada vez, com tempo para ler;
      o primeiro clique de verdade da pessoa na tela para tudo até ela sair e voltar */
   function roteiro(cls,cfg){(autos[cls]=autos[cls]||[]).push(cfg);}
