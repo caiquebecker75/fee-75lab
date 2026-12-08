@@ -59,7 +59,8 @@
     if(reduz||!wipe.animate){aplicar(n);return;}
     const dir=n>atual?1:-1, paraLime=telas[n].dataset.tema==='lime';
     wipe.classList.toggle('ink',paraLime);
-    wipe.querySelector('img').src=paraLime?'assets/75lab-lime.png':'assets/75lab-black.png';
+    const raiz=document.documentElement.dataset.raiz||'';
+    wipe.querySelector('img').src=raiz+(paraLime?'assets/75lab-lime.png':'assets/75lab-black.png');
     const de=dir>0?'inset(0 0 0 100%)':'inset(0 100% 0 0)', meio='inset(0 0 0 0)', para=dir>0?'inset(0 100% 0 0)':'inset(0 0 0 100%)';
     emTransicao=true;
     const ease='cubic-bezier(.7,0,.3,1)';
@@ -183,6 +184,8 @@
     ];
     const custo=(p,h)=>p.mensal+Math.max(0,h-p.horas)*EXTRA;
     const linhas=$$('#qPlanos>div'),bloco=$('.s-qual .pac-q');
+    // só os pacotes que a tela mostra (a versão sem ZERO tem seis linhas)
+    const PS=linhas.map(d=>PACOTES.find(p=>p.nome===d.dataset.p));
     let ultimo='';
     function calc(){
       let h=0;
@@ -193,9 +196,9 @@
       });
       h=Math.round(h);
       $('#qHoras').textContent=num.format(h)+' h';
-      const cs=PACOTES.map(p=>custo(p,h));
-      // a barra tem como teto o custo no ZERO (tudo a hora cheia); pacote mais caro que isso fica com a barra cheia
-      const teto=Math.max(cs[0],1);
+      const cs=PS.map(p=>custo(p,h)),avulsa=h*EXTRA;
+      // a barra tem como teto o custo de tudo a hora avulsa; pacote mais caro que isso fica com a barra cheia
+      const teto=Math.max(avulsa,1);
       // o mais barato; no empate, o pacote de cima (mais franquia pelo mesmo preço)
       let k=0;cs.forEach((c,i)=>{if(c<=cs[k])k=i;});
       linhas.forEach((d,i)=>{
@@ -204,14 +207,15 @@
         d.querySelector('em').textContent=brl(cs[i]);
         d.querySelector('small').textContent=h?brl(cs[i]/h)+'/h':'—';
       });
-      const p=PACOTES[k];
+      const p=PS[k];
       $('#qNome').textContent=p.nome+' · '+brl(cs[k])+' no mês';
       let txt;
       if(h===0)txt='Mova as barras para estimar a demanda do mês.';
-      else if(k===0)txt='Pouca demanda: no ZERO não há valor fixo, paga-se só a hora usada, a R$ 700.';
+      else if(!p.mensal)txt='Pouca demanda: no ZERO não há valor fixo, paga-se só a hora usada, a R$ 700.';
       else{
-        const econ=cs[0]-cs[k],folga=p.horas-h;
-        txt='Economia de '+brl(econ)+' por mês contra a hora avulsa'+(folga>0?', com folga de '+num.format(folga)+' h na franquia.':'.');
+        const econ=avulsa-cs[k],folga=p.horas-h;
+        if(econ>0)txt='Economia de '+brl(econ)+' por mês contra a hora avulsa'+(folga>0?', com folga de '+num.format(folga)+' h na franquia.':'.');
+        else txt='Demanda abaixo da franquia: o '+p.nome+' é a porta de entrada, com folga de '+num.format(folga)+' h no mês.';
       }
       $('#qTxt').textContent=txt;
       if(p.nome!==ultimo){ultimo=p.nome;bloco.classList.toggle('troca',false);void bloco.offsetWidth;bloco.classList.add('troca');}
@@ -246,7 +250,7 @@
   (function(){
     const bs=$$('.s-deg .dg'),foco=$('.s-deg .foco'),card=$('.s-deg .card-deg');
     if(!bs.length)return;
-    const D=[
+    const TODOS=[
       {n:'ZERO',h:700,d:'base',f:'sem franquia',inv:0,hr:0},
       {n:'PP',h:660,d:'−5,7%',f:'15 h/mês',inv:9900,hr:15},
       {n:'P',h:640,d:'−8,6%',f:'25 h/mês',inv:16000,hr:25},
@@ -255,7 +259,10 @@
       {n:'GG',h:67000/120,d:'−20,2%',f:'120 h/mês',inv:67000,hr:120},
       {n:'Enterprise',h:500,d:'−28,6%',f:'600 h/mês',inv:300000,hr:600}
     ];
-    let horaAt=D[3].h,ecoAt=D[3].hr*(700-D[3].h);
+    // só os degraus que a tela mostra (a versão sem ZERO tem seis)
+    const D=bs.map(b=>TODOS.find(p=>p.n===b.dataset.p));
+    const k0=Math.max(0,bs.findIndex(b=>b.classList.contains('on')));
+    let horaAt=D[k0].h,ecoAt=D[k0].hr*(700-D[k0].h);
     function rola(el,de,ate,fmt){
       if(reduz||de===ate){el.textContent=fmt(ate);return;}
       const t0=performance.now(),dur=650;

@@ -1,6 +1,6 @@
 """Gera pdf-capa.html: a página que abre o PDF e leva para a apresentação em HTML.
 
-Rodar: python3 -I fonte/pdf-capa.py "<título>" "<link>" "<arquivo do QR>" ["<o que o link tem a mais>"]
+Rodar: python3 -I fonte/pdf-capa.py "<título>" "<link>" "<arquivo do QR>" ["<o que o link tem a mais>"] ["<subpasta>"]
 Só o gerador de PDF usa esta página (ela não entra na apresentação).
 """
 import pathlib
@@ -9,6 +9,9 @@ import sys
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 titulo, link, qr = sys.argv[1], sys.argv[2], sys.argv[3]
 extra = sys.argv[4] if len(sys.argv) > 4 else 'animação, botões, vídeos e realidade aumentada'
+# 5º argumento opcional: subpasta de saída (ex.: v2), que usa os assets da raiz
+sub = sys.argv[5] if len(sys.argv) > 5 else ''
+R = '../' if sub else ''
 curto = link.replace('https://', '').rstrip('/')
 html = f'''<!doctype html>
 <html lang="pt-BR">
@@ -17,7 +20,7 @@ html = f'''<!doctype html>
 <meta name="robots" content="noindex">
 <title>{titulo} · abrir em HTML</title>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/deck.css">
+<link rel="stylesheet" href="{R}assets/deck.css">
 <style>
 html,body{{width:1600px;height:900px;overflow:hidden;background:var(--ink-2)}}
 .abre{{position:absolute;inset:0;padding:96px 120px;color:var(--paper);background:radial-gradient(700px circle at 78% 42%,rgba(192,238,78,.12),transparent 70%),var(--ink-2)}}
@@ -39,7 +42,7 @@ html,body{{width:1600px;height:900px;overflow:hidden;background:var(--ink-2)}}
 </head>
 <body>
 <div class="abre">
-  <div class="marcas"><img class="lab" src="assets/75lab-lime.png" alt="75 LAB"></div>
+  <div class="marcas"><img class="lab" src="{R}assets/75lab-lime.png" alt="75 LAB"></div>
   <span class="eyebrow">Antes de começar · {titulo}</span>
   <h1>Esta apresentação foi feita <em>em HTML.</em></h1>
   <p>Este PDF mostra cada tela parada. No link, a apresentação tem {extra}, e é assim que ela deve ser vista.</p>
@@ -51,5 +54,5 @@ html,body{{width:1600px;height:900px;overflow:hidden;background:var(--ink-2)}}
 </body>
 </html>
 '''
-(RAIZ / 'pdf-capa.html').write_text(html)
+(RAIZ / sub / 'pdf-capa.html').write_text(html)
 print('ok', link)
